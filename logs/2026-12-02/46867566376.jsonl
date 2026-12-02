@@ -11,3 +11,9 @@
 {"at":"2026-12-02T17:25:19Z","pages":4,"new":100,"newSolo":28,"oldest":"2026-12-02T17:12:04Z","newest":"2026-12-02T17:20:07Z","coveredFrom":"2026-12-02T17:13:09Z","gap":false,"failed":false}
 {"at":"2026-12-02T17:29:19Z","pages":4,"new":116,"newSolo":25,"oldest":"2026-12-02T17:16:44Z","newest":"2026-12-02T17:24:08Z","coveredFrom":"2026-12-02T17:17:07Z","gap":false,"failed":false}
 {"at":"2026-12-02T17:33:19Z","pages":4,"new":91,"newSolo":23,"oldest":"2026-12-02T17:20:31Z","newest":"2026-12-02T17:28:08Z","coveredFrom":"2026-12-02T17:21:08Z","gap":false,"failed":false}
+{"at":"2026-12-02T17:37:19Z","pages":4,"new":95,"newSolo":32,"oldest":"2026-12-02T17:23:36Z","newest":"2026-12-02T17:32:08Z","coveredFrom":"2026-12-02T17:25:08Z","gap":false,"failed":false}
+{"at":"2026-12-02T17:41:16Z","pages":3,"new":62,"newSolo":17,"oldest":"2026-12-02T17:28:16Z","newest":"2026-12-02T17:36:06Z","coveredFrom":"2026-12-02T17:29:08Z","gap":false,"failed":false}
+{"at":"2026-12-02T17:45:16Z","pages":3,"new":64,"newSolo":20,"oldest":"2026-12-02T17:31:09Z","newest":"2026-12-02T17:40:06Z","coveredFrom":"2026-12-02T17:33:06Z","gap":false,"failed":false}
+{"at":"2026-12-02T17:49:16Z","pages":3,"new":72,"newSolo":23,"oldest":"2026-12-02T17:35:03Z","newest":"2026-12-02T17:44:09Z","coveredFrom":"2026-12-02T17:37:06Z","gap":false,"failed":false}
+{"at":"2026-12-02T17:53:18Z","warn":"fetch failed","off":102,"attempt":0,"error":"HTTPError: HTTP Error 504: Gateway Timeout"}
+{"at":"2026-12-02T17:53:31Z","pages":3,"new":89,"newSolo":33,"oldest":"2026-12-02T17:40:59Z","newest":"2026-12-02T17:48:07Z","coveredFrom":"2026-12-02T17:41:09Z","gap":false,"failed":false}
