@@ -1,0 +1,7 @@
+{"at":"2026-12-03T10:02:04Z","start":true,"run":"47034157866","knownEvents":45510,"storedNewest":"2026-12-03T09:56:39Z"}
+{"at":"2026-12-03T10:02:06Z","pages":2,"new":7,"newSolo":7,"oldest":"2026-12-03T09:52:30Z","newest":"2026-12-03T09:56:59Z","coveredFrom":"2026-12-03T09:53:39Z","gap":false,"failed":false}
+{"at":"2026-12-03T10:06:09Z","pages":3,"new":86,"newSolo":38,"oldest":"2026-12-03T09:53:52Z","newest":"2026-12-03T10:01:01Z","coveredFrom":"2026-12-03T09:53:59Z","gap":false,"failed":false}
+{"at":"2026-12-03T10:10:11Z","pages":4,"new":90,"newSolo":49,"oldest":"2026-12-03T09:55:52Z","newest":"2026-12-03T10:05:03Z","coveredFrom":"2026-12-03T09:58:01Z","gap":false,"failed":false}
+{"at":"2026-12-03T10:14:11Z","pages":4,"new":100,"newSolo":43,"oldest":"2026-12-03T10:00:41Z","newest":"2026-12-03T10:09:02Z","coveredFrom":"2026-12-03T10:02:03Z","gap":false,"failed":false}
+{"at":"2026-12-03T10:18:09Z","pages":3,"new":67,"newSolo":26,"oldest":"2026-12-03T10:05:48Z","newest":"2026-12-03T10:13:03Z","coveredFrom":"2026-12-03T10:06:02Z","gap":false,"failed":false}
+{"at":"2026-12-03T10:22:09Z","pages":3,"new":84,"newSolo":43,"oldest":"2026-12-03T10:09:02Z","newest":"2026-12-03T10:16:58Z","coveredFrom":"2026-12-03T10:10:03Z","gap":false,"failed":false}
