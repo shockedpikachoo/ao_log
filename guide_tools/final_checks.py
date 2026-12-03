@@ -6,14 +6,8 @@ import json, re, sys
 
 NEW, PREV = sys.argv[1:3]
 FINAL = '--final' in sys.argv
-ALLOWED_NEW_URLS = {'https://steamcommunity.com/games/761890/announcements/detail/1850460852984814',
-                    'https://github.com/ao-data/ao-bin-dumps/tree/d277a5cf8a76535f1dccadbf35b36350ae2665aa',
-                    'https://github.com/ao-data/ao-bin-dumps/blob/d277a5cf8a76535f1dccadbf35b36350ae2665aa/gamedata.xml',
-                    'https://github.com/ao-data/ao-bin-dumps/blob/d277a5cf8a76535f1dccadbf35b36350ae2665aa/spells.xml'}
-ALLOWED_GONE_URLS = {'https://steamcommunity.com/games/761890/announcements/detail/1847920302247585',
-                     'https://github.com/ao-data/ao-bin-dumps/tree/0483dd97f1581dfaf02eed42f25f5ea2a3cb75e5',
-                     'https://github.com/ao-data/ao-bin-dumps/blob/0483dd97f1581dfaf02eed42f25f5ea2a3cb75e5/gamedata.xml',
-                     'https://github.com/ao-data/ao-bin-dumps/blob/0483dd97f1581dfaf02eed42f25f5ea2a3cb75e5/spells.xml'}
+ALLOWED_NEW_URLS = set()          # no new external link in this version
+ALLOWED_GONE_URLS = set()
 problems = []
 
 
@@ -41,16 +35,17 @@ if html.count('<script id="guideData"') != 1 or len(data['items']) != 342 or len
     problems.append('data block shape')
 
 # 2. strings of the previous version that must be gone from the current parts (history records may keep them)
-for pat in ('2026.11.19 수집', '11/6–11/19', '11월 6일–11월 19일', '11월 13–18일', '11/13–18', '145,612', '231,269', '158,463', '17:42', '7번째', '네 버전', '395칸',
-            '11월 11일 이전', '2026.11.13–18', '11.13–19', '6-DAY', '0.14%', '2026.11.02 게임 데이터', '최신 커밋은 2026.11.02 추출본', '수치 원본 2026.11.02',
-            '패치 4 반영: 2026.11.05', '11월 2일 드래곤파이어 패치 4 반영', '원본 2026.11.02(패치 4', '2026.11.02 업데이트(드래곤파이어 패치 4', '수치 재대조: 2026.11.13',
-            '최근 11일', '11월 17일 0시 31–39분', '+0.3%', '+145%', '612개'):
+for pat in ('11월 19–25일', '11/19–25', '157,522', '254,346', '175,585', '22:30', '8번째', '다섯 버전', '286칸', '11월 17일 이전',
+            '2026.11.19–25', '11.19–26', '7-DAY', '0.41%', '582개', '+0.5%', '+12%', '패치 5 이전 표본의', '(이번 판은 패치 5 이전', '이번에는 패치 5 직전 24시간',
+            '패치 전날까지', '수치 원본 2026.11.02', '아직 들어 있지 않습니다', '2026.11.26(한국 시간) 재확인', '표본 수집 2026.11.19',
+            '11.26 22:30쯤 수집', '기록(패치 5 이전)', '14일(11/12–11/25)'):
     for part, name in ((cur, 'current notes/hero'), (after, 'panels/footer'), (J, 'script')):
         if pat in part:
             problems.append(f'{name}: stale {pat!r}: …{part[max(0, part.index(pat) - 60):part.index(pat) + 40]}…')
-if '최근 14일' in J:
-    problems.append('script: 최근 14일 left (this version shows 패치 5 이전 14일)')
-for pat, n in (('패치 5 이전 14일', 9),):
+for pat in ('패치 5 이전 14일', '최근 14일', '(패치 5 이전)'):          # the 11/26 labels in the script must be gone
+    if pat in J:
+        problems.append(f'script: {pat!r} left')
+for pat, n in (('최근 7일', 9),):
     if J.count(pat) != n:
         problems.append(f'script: {pat!r} {J.count(pat)}x (expected {n})')
 for pat, n in (('(검증 문장은 점검을 마친 뒤 채웁니다.)', 0 if FINAL else 1), ('id="featureQaText"', 1), ('id="marketPanel"', 1), ('id="featureReview"', 1)):
@@ -75,9 +70,7 @@ def walk(o, path=''):
 for path, s in walk({k: v for k, v in data.items() if k != 'images'}):
     if path.startswith(('.meta.rankHistory', '.meta.review', '.meta.market.previous', '.meta.pvpExtras.previous', '.meta.patch', '.meta.update')):
         continue
-    for pat in ('11/13–18', '11월 13–18일', '11월 2일 게임 데이터', '10월 12일 게임 데이터', '최근 11일', '2026.11.19', '2026.11.13'):
-        if pat == '2026.11.19' and path in ('.meta.period', '.meta.periodKstLabel'):
-            continue                     # the new sample starts on 11/19
+    for pat in ('11/19–25', '11월 19–25일', '패치 5 이전', '11월 2일 게임 데이터', '최근 14일', '2026.11.19'):
         if pat in s:
             problems.append(f'data string {path}: {pat!r} in {s[:120]!r}')
 
@@ -99,7 +92,6 @@ if len(re.findall(r'<script\b', html)) != len(re.findall(r'<script\b', html0)):
 
 # 5. nothing personal
 low = html.lower()
-# words that must never appear in the page (account names, repository address ...): comma-separated in GUIDE_PRIVATE_TOKENS
 import os
 for tok in [t.strip().lower() for t in os.environ.get('GUIDE_PRIVATE_TOKENS', '').split(',') if t.strip()] + ['ao_log', '@gmail']:
     if tok in low:

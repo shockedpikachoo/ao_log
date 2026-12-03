@@ -156,6 +156,17 @@ def pool_fast(item, where):
     return out
 
 
+def day_number(s):
+    """days since 1970-01-01 for 'YYYY-MM-DD...' (H. Hinnant's days_from_civil, no datetime)"""
+    y, m, d = int(s[:4]), int(s[5:7]), int(s[8:10])
+    y -= m <= 2
+    era = y // 400
+    yoe = y - era * 400
+    doy = (153 * (m + (-3 if m > 2 else 9)) + 2) // 5 + d - 1
+    return era * 146097 + yoe * 365 + yoe // 4 - yoe // 100 + doy - 719468
+
+
+assert day_number('1970-01-01') == 0 and day_number('2026-12-01') - day_number('2026-11-30') == 1 and day_number('2027-01-01') - day_number('2026-12-31') == 1
 t_orders = (CUT + 'Z') if CUT else man_o['started']          # 'YYYY-MM-DDTHH:MM:SSZ'
 y, mo, dd = int(t_orders[:4]), int(t_orders[5:7]), int(t_orders[8:10])
 dd -= 1
@@ -167,9 +178,7 @@ if dd == 0:
 NOT_BEFORE = f'{y:04d}-{mo:02d}-{dd:02d}{t_orders[10:19]}'
 NOT_FROM = CUT or '9999'
 if CUT is not None:
-    cy, cm, cd = int(CUT[:4]), int(CUT[5:7]), int(CUT[8:10])
-    uy, um, ud = int(UNTIL[:4]), int(UNTIL[5:7]), int(UNTIL[8:10])
-    if not ((cy, cm) == (uy, um) and cd - ud == 1):
+    if day_number(CUT) - day_number(UNTIL) != 1:
         bad('the window does not end the UTC day before the cut-off')
 
 float_ties = 0
@@ -177,9 +186,13 @@ dropped = {'city': 0, 'bm': 0}
 dropped_units = {'city': 0, 'bm': 0}
 
 
+last_city_keep = []
+
+
 def expect_cell(item):
-    global float_ties
+    global float_ties, last_city_keep
     city_keep, city_drop = trim(pool_fast(item, CITY))
+    last_city_keep = city_keep
     bm_keep, bm_drop = trim(pool_fast(item, ['Black Market']))
     dropped['city'] += len(city_drop)
     dropped['bm'] += len(bm_drop)
@@ -219,6 +232,7 @@ by_kind = {}
 cells = diffs = 0
 field_diffs = {}
 priced_units = 0
+units_by_day = {}
 for it in data['items']:
     k = by_kind.setdefault(it['kind'], {'items': 0, 'exists': 0, 'city': 0, 'bmOnly': 0, 'none': 0, 'noTier': 0})
     k['items'] += 1
@@ -237,6 +251,8 @@ for it in data['items']:
             k['city'] += 1
             cnt['cityWeak'] += weak(want['n'], want['l'])
             priced_units += want['n']
+            for r in last_city_keep:
+                units_by_day[r[1]] = units_by_day.get(r[1], 0) + r[3]
         if 'b' in want:
             cnt['bm'] += 1
         if want['p'] is None and 'b' in want:
@@ -265,13 +281,9 @@ if dropped != MK['dropped']:
     bad(f"dropped: page {MK['dropped']} vs recount {dropped}")
 if cnt['exists'] + cnt['noTier'] != 342 * 8 or cnt['city'] + cnt['bmOnly'] + cnt['none'] != cnt['exists']:
     bad('cell totals do not add up')
-dday = lambda s: (int(s[:4]), int(s[5:7]), int(s[8:10]))
-ys, ms, ds = dday(SINCE)
-yu, mu, du = dday(UNTIL)
-if (ys, ms) != (yu, mu) or du - ds + 1 != MK['days']:
+if day_number(UNTIL) - day_number(SINCE) + 1 != MK['days']:
     bad('days does not match since/until')
-yf, mf, df = dday(FRESH)
-if (yf, mf, df) != (yu, mu, du - 7):
+if day_number(UNTIL) - day_number(FRESH) != 7:
     bad('fresh is not until - 7 days')
 
 # the figures quoted in the page text
@@ -309,7 +321,7 @@ summary = {
     'cellsChecked': cells, 'idsChecked': len(page_ids), 'diffs': diffs, 'fieldDiffs': field_diffs, 'counts': cnt, 'dropped': dropped,
     'droppedUnits': dropped_units, 'cityUnits': priced_units,
     'droppedCityUnitShare': dropped_units['city'] / (priced_units + dropped_units['city']),
-    'byKind': by_kind, 'bmOverCityMedian': bm_med, 'bmPairs': nr,
+    'byKind': by_kind, 'cityUnitsByDay': dict(sorted(units_by_day.items())), 'bmOverCityMedian': bm_med, 'bmPairs': nr,
     'qualityPremiumMedian': {q: med(v) for q, v in prem.items()}, 'qualityPremiumPairs': {q: len(v) for q, v in prem.items()},
     'exactHalfTies': float_ties, 'ordersNotBefore': NOT_BEFORE,
     'ordersKept': sum(1 for it in data['items'] for c in it['market']['t'].values() if c and 'o' in c),
