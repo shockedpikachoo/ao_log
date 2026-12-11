@@ -82,3 +82,8 @@
 {"at":"2026-12-11T12:46:16Z","pages":6,"new":168,"newSolo":42,"oldest":"2026-12-11T12:33:59Z","newest":"2026-12-11T12:41:02Z","coveredFrom":"2026-12-11T12:33:59Z","gap":false,"failed":false}
 {"at":"2026-12-11T12:50:16Z","pages":6,"new":164,"newSolo":38,"oldest":"2026-12-11T12:37:35Z","newest":"2026-12-11T12:44:54Z","coveredFrom":"2026-12-11T12:38:02Z","gap":false,"failed":false}
 {"at":"2026-12-11T12:54:17Z","pages":6,"new":165,"newSolo":39,"oldest":"2026-12-11T12:41:45Z","newest":"2026-12-11T12:49:02Z","coveredFrom":"2026-12-11T12:41:54Z","gap":false,"failed":false}
+{"at":"2026-12-11T12:58:21Z","pages":8,"new":215,"newSolo":48,"oldest":"2026-12-11T12:44:34Z","newest":"2026-12-11T12:53:01Z","coveredFrom":"2026-12-11T12:46:02Z","gap":false,"failed":false}
+{"at":"2026-12-11T13:02:21Z","pages":8,"new":195,"newSolo":41,"oldest":"2026-12-11T12:49:29Z","newest":"2026-12-11T12:57:03Z","coveredFrom":"2026-12-11T12:50:01Z","gap":false,"failed":false}
+{"at":"2026-12-11T13:06:21Z","pages":8,"new":230,"newSolo":43,"oldest":"2026-12-11T12:53:40Z","newest":"2026-12-11T13:01:03Z","coveredFrom":"2026-12-11T12:54:03Z","gap":false,"failed":false}
+{"at":"2026-12-11T13:10:24Z","pages":9,"new":231,"newSolo":45,"oldest":"2026-12-11T12:57:36Z","newest":"2026-12-11T13:05:02Z","coveredFrom":"2026-12-11T12:58:03Z","gap":false,"failed":false}
+{"at":"2026-12-11T13:10:24Z","end":true,"polls":87}
