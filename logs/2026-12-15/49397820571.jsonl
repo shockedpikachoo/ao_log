@@ -74,3 +74,16 @@
 {"at":"2026-12-15T08:03:33Z","pages":3,"new":64,"newSolo":26,"oldest":"2026-12-15T07:49:42Z","newest":"2026-12-15T07:58:22Z","coveredFrom":"2026-12-15T07:51:26Z","gap":false,"failed":false}
 {"at":"2026-12-15T08:07:34Z","pages":3,"new":70,"newSolo":36,"oldest":"2026-12-15T07:53:16Z","newest":"2026-12-15T08:02:23Z","coveredFrom":"2026-12-15T07:55:22Z","gap":false,"failed":false}
 {"at":"2026-12-15T08:11:37Z","pages":4,"new":112,"newSolo":33,"oldest":"2026-12-15T07:57:27Z","newest":"2026-12-15T08:06:24Z","coveredFrom":"2026-12-15T07:59:23Z","gap":false,"failed":false}
+{"at":"2026-12-15T08:15:35Z","pages":4,"new":92,"newSolo":36,"oldest":"2026-12-15T08:02:34Z","newest":"2026-12-15T08:10:20Z","coveredFrom":"2026-12-15T08:03:24Z","gap":false,"failed":false}
+{"at":"2026-12-15T08:19:29Z","warn":"fetch failed","off":0,"attempt":0,"error":"HTTPError: HTTP Error 502: Bad Gateway"}
+{"at":"2026-12-15T08:19:39Z","warn":"fetch failed","off":0,"attempt":1,"error":"HTTPError: HTTP Error 502: Bad Gateway"}
+{"at":"2026-12-15T08:20:10Z","warn":"fetch failed","off":0,"attempt":2,"error":"HTTPError: HTTP Error 502: Bad Gateway"}
+{"at":"2026-12-15T08:21:00Z","warn":"fetch failed","off":0,"attempt":3,"error":"HTTPError: HTTP Error 502: Bad Gateway"}
+{"at":"2026-12-15T08:22:10Z","pages":1,"new":0,"newSolo":0,"oldest":null,"newest":null,"coveredFrom":"2026-12-15T08:07:20Z","gap":false,"failed":true}
+{"at":"2026-12-15T08:23:28Z","warn":"fetch failed","off":0,"attempt":0,"error":"HTTPError: HTTP Error 502: Bad Gateway"}
+{"at":"2026-12-15T08:23:39Z","warn":"fetch failed","off":0,"attempt":1,"error":"HTTPError: HTTP Error 502: Bad Gateway"}
+{"at":"2026-12-15T08:24:09Z","warn":"fetch failed","off":0,"attempt":2,"error":"HTTPError: HTTP Error 502: Bad Gateway"}
+{"at":"2026-12-15T08:25:13Z","pages":6,"new":218,"newSolo":72,"oldest":"2026-12-15T08:06:50Z","newest":"2026-12-15T08:19:43Z","coveredFrom":"2026-12-15T08:07:20Z","gap":false,"failed":false}
+{"at":"2026-12-15T08:27:33Z","pages":3,"new":58,"newSolo":16,"oldest":"2026-12-15T08:15:35Z","newest":"2026-12-15T08:22:27Z","coveredFrom":"2026-12-15T08:16:43Z","gap":false,"failed":false}
+{"at":"2026-12-15T08:31:36Z","pages":4,"new":113,"newSolo":35,"oldest":"2026-12-15T08:18:27Z","newest":"2026-12-15T08:26:27Z","coveredFrom":"2026-12-15T08:19:27Z","gap":false,"failed":false}
+{"at":"2026-12-15T08:35:36Z","pages":4,"new":100,"newSolo":39,"oldest":"2026-12-15T08:22:46Z","newest":"2026-12-15T08:30:27Z","coveredFrom":"2026-12-15T08:23:27Z","gap":false,"failed":false}
