@@ -47,3 +47,16 @@
 {"at":"2026-12-16T10:53:35Z","pages":3,"new":73,"newSolo":34,"oldest":"2026-12-16T10:40:25Z","newest":"2026-12-16T10:48:28Z","coveredFrom":"2026-12-16T10:41:27Z","gap":false,"failed":false}
 {"at":"2026-12-16T10:57:34Z","pages":3,"new":81,"newSolo":37,"oldest":"2026-12-16T10:44:34Z","newest":"2026-12-16T10:52:27Z","coveredFrom":"2026-12-16T10:45:28Z","gap":false,"failed":false}
 {"at":"2026-12-16T11:01:37Z","pages":4,"new":101,"newSolo":35,"oldest":"2026-12-16T10:47:29Z","newest":"2026-12-16T10:56:20Z","coveredFrom":"2026-12-16T10:49:27Z","gap":false,"failed":false}
+{"at":"2026-12-16T11:05:37Z","pages":4,"new":68,"newSolo":28,"oldest":"2026-12-16T10:51:02Z","newest":"2026-12-16T11:00:27Z","coveredFrom":"2026-12-16T10:53:20Z","gap":false,"failed":false}
+{"at":"2026-12-16T11:09:34Z","pages":3,"new":78,"newSolo":25,"oldest":"2026-12-16T10:56:04Z","newest":"2026-12-16T11:04:25Z","coveredFrom":"2026-12-16T10:57:27Z","gap":false,"failed":false}
+{"at":"2026-12-16T11:13:29Z","warn":"fetch failed","off":0,"attempt":0,"error":"HTTPError: HTTP Error 502: Bad Gateway"}
+{"at":"2026-12-16T11:13:40Z","warn":"fetch failed","off":0,"attempt":1,"error":"HTTPError: HTTP Error 502: Bad Gateway"}
+{"at":"2026-12-16T11:14:11Z","warn":"fetch failed","off":0,"attempt":2,"error":"HTTPError: HTTP Error 502: Bad Gateway"}
+{"at":"2026-12-16T11:15:01Z","warn":"fetch failed","off":0,"attempt":3,"error":"HTTPError: HTTP Error 502: Bad Gateway"}
+{"at":"2026-12-16T11:16:11Z","pages":1,"new":0,"newSolo":0,"oldest":null,"newest":null,"coveredFrom":"2026-12-16T11:01:25Z","gap":false,"failed":true}
+{"at":"2026-12-16T11:17:30Z","warn":"fetch failed","off":0,"attempt":0,"error":"HTTPError: HTTP Error 502: Bad Gateway"}
+{"at":"2026-12-16T11:17:40Z","warn":"fetch failed","off":0,"attempt":1,"error":"HTTPError: HTTP Error 502: Bad Gateway"}
+{"at":"2026-12-16T11:18:11Z","warn":"fetch failed","off":0,"attempt":2,"error":"HTTPError: HTTP Error 502: Bad Gateway"}
+{"at":"2026-12-16T11:19:02Z","warn":"fetch failed","off":0,"attempt":3,"error":"HTTPError: HTTP Error 502: Bad Gateway"}
+{"at":"2026-12-16T11:20:12Z","pages":1,"new":0,"newSolo":0,"oldest":null,"newest":null,"coveredFrom":"2026-12-16T11:01:25Z","gap":false,"failed":true}
+{"at":"2026-12-16T11:21:46Z","pages":8,"new":289,"newSolo":101,"oldest":"2026-12-16T10:58:48Z","newest":"2026-12-16T11:16:25Z","coveredFrom":"2026-12-16T11:01:25Z","gap":false,"failed":false}
