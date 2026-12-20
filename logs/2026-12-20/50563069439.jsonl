@@ -86,3 +86,4 @@
 {"at":"2026-12-20T07:36:10Z","pages":5,"new":103,"newSolo":28,"oldest":"2026-12-20T07:22:40Z","newest":"2026-12-20T07:30:58Z","coveredFrom":"2026-12-20T07:23:59Z","gap":false,"failed":false}
 {"at":"2026-12-20T07:40:07Z","pages":4,"new":130,"newSolo":40,"oldest":"2026-12-20T07:27:51Z","newest":"2026-12-20T07:34:57Z","coveredFrom":"2026-12-20T07:27:58Z","gap":false,"failed":false}
 {"at":"2026-12-20T07:44:10Z","pages":5,"new":139,"newSolo":37,"oldest":"2026-12-20T07:31:26Z","newest":"2026-12-20T07:38:55Z","coveredFrom":"2026-12-20T07:31:57Z","gap":false,"failed":false}
+{"at":"2026-12-20T07:44:11Z","end":true,"polls":87}
