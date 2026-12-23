@@ -35,10 +35,10 @@ if html.count('<script id="guideData"') != 1 or len(data['items']) != 342 or len
     problems.append('data block shape')
 
 # 2. strings of the previous version that must be gone from the current parts (history records may keep them)
-for pat in ('11월 26일 19:30–12월 3일', '160,478', '269,802', '189,563', '184,899', '172.5시간', 'POST-PATCH', '9번째', '여섯 버전', '11/27–12/3',
-            '11월 27–29일', '+398%', '01:40', '이번 기간은 7일이라', '패치 다음 날부터 7일', '(패치 5 다음 날부터)', '최근 7일', '2026.12.04(한국 시간) 재확인',
-            '표본 수집 2026.11.26', '시세 수집 2026.12.04', '수치 재대조: 2026.12.04', '공개 최신 원본 확인 2026.12.04', '시세: 2026.12.04 수집',
-            '기록(패치 5 이후)', '첫 표본', '2026.11.26–12.03', '12월 3일 2시 53분', '덜 읽은 확인도 없었습니다', '19시 34분'):
+for pat in ('215,170', '363,633', '256,048', '249,846', '10-DAY', '12월 4–13일', '12/4–13', '2026.12.04–13', '12/1–12/14', '12월 1일–12월 14일',
+            '12월 1–7일', '15:58', '12월 6일 이전', '2026.12.14(한국 시간) 재확인', '표본 수집 2026.12.04', '시세 수집 2026.12.14', '수치 재대조: 2026.12.14',
+            '공개 최신 원본 확인 2026.12.14', '시세: 2026.12.14 수집', '10번째', '일곱 버전', '그 전의 작은 표본', '57초', '3,638회', '두 번째 표본',
+            '2026.12.04–12.13', '최근 7일', '12월 4일판은'):
     for part, name in ((cur, 'current notes/hero'), (after, 'panels/footer'), (J, 'script')):
         if pat in part:
             problems.append(f'{name}: stale {pat!r}: …{part[max(0, part.index(pat) - 60):part.index(pat) + 40]}…')
@@ -47,6 +47,9 @@ for pat in ('패치 5 이전 14일', '최근 7일', '(패치 5 이전)', '패치
         problems.append(f'script: {pat!r} left')
 if 'durationLabel' in data['meta']:
     problems.append('meta.durationLabel left (the sample is whole days again)')
+rh = data['meta']['rankHistory']
+if len(rh) != 10 or any(v['id'] == '20261006' for v in rh) or rh[-1]['id'] != data['meta']['versionId']:
+    problems.append('rank history must hold the latest 10 versions ending with this one')
 for pat, n in (('최근 14일', 9),):
     if J.count(pat) != n:
         problems.append(f'script: {pat!r} {J.count(pat)}x (expected {n})')
@@ -72,7 +75,7 @@ def walk(o, path=''):
 for path, s in walk({k: v for k, v in data.items() if k != 'images'}):
     if path.startswith(('.meta.rankHistory', '.meta.review', '.meta.market.previous', '.meta.pvpExtras.previous', '.meta.patch', '.meta.update')):
         continue
-    for pat in ('11/26 19:30', '11월 26일 19:30', '패치 5 이전', '패치 5 이후', '최근 7일', '7.2일', '2026.12.04 수집', '확인 2026.12.04', '11/27'):
+    for pat in ('12/4–13', '12월 4–13일', '11/26 19:30', '패치 5 이전', '패치 5 이후', '최근 7일', '7.2일', '2026.12.14 수집', '확인 2026.12.14'):
         if pat in s:
             problems.append(f'data string {path}: {pat!r} in {s[:120]!r}')
 
