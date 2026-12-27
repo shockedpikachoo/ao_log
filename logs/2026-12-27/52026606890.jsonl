@@ -68,3 +68,9 @@
 {"at":"2026-12-27T04:52:26Z","pages":3,"new":76,"newSolo":26,"oldest":"2026-12-27T04:39:46Z","newest":"2026-12-27T04:47:13Z","coveredFrom":"2026-12-27T04:40:18Z","gap":false,"failed":false}
 {"at":"2026-12-27T04:56:25Z","pages":3,"new":71,"newSolo":32,"oldest":"2026-12-27T04:43:08Z","newest":"2026-12-27T04:51:13Z","coveredFrom":"2026-12-27T04:44:13Z","gap":false,"failed":false}
 {"at":"2026-12-27T05:00:29Z","pages":4,"new":101,"newSolo":33,"oldest":"2026-12-27T04:45:22Z","newest":"2026-12-27T04:55:18Z","coveredFrom":"2026-12-27T04:48:13Z","gap":false,"failed":false}
+{"at":"2026-12-27T05:04:29Z","pages":4,"new":96,"newSolo":38,"oldest":"2026-12-27T04:51:07Z","newest":"2026-12-27T04:59:15Z","coveredFrom":"2026-12-27T04:52:18Z","gap":false,"failed":false}
+{"at":"2026-12-27T05:08:28Z","pages":4,"new":103,"newSolo":40,"oldest":"2026-12-27T04:55:13Z","newest":"2026-12-27T05:03:17Z","coveredFrom":"2026-12-27T04:56:15Z","gap":false,"failed":false}
+{"at":"2026-12-27T05:12:29Z","pages":4,"new":92,"newSolo":38,"oldest":"2026-12-27T04:58:54Z","newest":"2026-12-27T05:07:19Z","coveredFrom":"2026-12-27T05:00:17Z","gap":false,"failed":false}
+{"at":"2026-12-27T05:16:26Z","pages":3,"new":73,"newSolo":40,"oldest":"2026-12-27T05:04:08Z","newest":"2026-12-27T05:11:16Z","coveredFrom":"2026-12-27T05:04:19Z","gap":false,"failed":false}
+{"at":"2026-12-27T05:20:27Z","pages":4,"new":95,"newSolo":29,"oldest":"2026-12-27T05:05:58Z","newest":"2026-12-27T05:15:17Z","coveredFrom":"2026-12-27T05:08:16Z","gap":false,"failed":false}
+{"at":"2026-12-27T05:24:29Z","pages":4,"new":102,"newSolo":40,"oldest":"2026-12-27T05:10:57Z","newest":"2026-12-27T05:19:18Z","coveredFrom":"2026-12-27T05:12:17Z","gap":false,"failed":false}
