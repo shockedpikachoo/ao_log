@@ -1,0 +1,7 @@
+{"at":"2027-01-01T01:01:30Z","start":true,"run":"53044326721","knownEvents":26065,"storedNewest":"2027-01-01T00:56:12Z"}
+{"at":"2027-01-01T01:01:33Z","pages":2,"new":0,"newSolo":0,"oldest":"2027-01-01T00:35:53Z","newest":"2027-01-01T00:56:12Z","coveredFrom":"2027-01-01T00:53:12Z","gap":false,"failed":false}
+{"at":"2027-01-01T01:05:33Z","pages":2,"new":26,"newSolo":18,"oldest":"2027-01-01T00:41:27Z","newest":"2027-01-01T01:00:12Z","coveredFrom":"2027-01-01T00:53:12Z","gap":false,"failed":false}
+{"at":"2027-01-01T01:09:34Z","pages":2,"new":32,"newSolo":16,"oldest":"2027-01-01T00:47:46Z","newest":"2027-01-01T01:04:20Z","coveredFrom":"2027-01-01T00:57:12Z","gap":false,"failed":false}
+{"at":"2027-01-01T01:13:33Z","pages":2,"new":25,"newSolo":17,"oldest":"2027-01-01T00:52:12Z","newest":"2027-01-01T01:08:27Z","coveredFrom":"2027-01-01T01:01:20Z","gap":false,"failed":false}
+{"at":"2027-01-01T01:17:34Z","pages":2,"new":18,"newSolo":13,"oldest":"2027-01-01T00:56:43Z","newest":"2027-01-01T01:12:03Z","coveredFrom":"2027-01-01T01:05:27Z","gap":false,"failed":false}
+{"at":"2027-01-01T01:21:34Z","pages":2,"new":23,"newSolo":14,"oldest":"2027-01-01T00:59:41Z","newest":"2027-01-01T01:16:24Z","coveredFrom":"2027-01-01T01:09:03Z","gap":false,"failed":false}
